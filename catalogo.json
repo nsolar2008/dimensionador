@@ -1,5 +1,5 @@
 {
- "atualizadoEm": "2026-10-28",
+ "atualizadoEm": "2026-11-03",
  "distribuidoras": [
   {
    "est": [
@@ -13,12 +13,14 @@
    ],
    "fontes": [
     "https://www.fortlevsolar.com.br/produtos",
-    "https://canalsolar.com.br/fortlev-solar-lanca-estrutura-100-em-polietileno-para-montagem-de-paineis/"
+    "https://canalsolar.com.br/fortlev-solar-lanca-estrutura-100-em-polietileno-para-montagem-de-paineis/",
+    "https://canalsolar.com.br/fortlev-hoymiles-parceria-ampliar-atuacao-mercado-brasileiro/"
    ],
    "inv": [
     "Sungrow: 3,4,5,6,10",
     "Growatt: 7.3",
     "FoxESS: 10",
+    "FoxESS (híbrido): 6",
     "Deye (híbrido): 6",
     "Livoltek (híbrido): 6",
     "Hoymiles (micro): 2.25",
@@ -33,10 +35,10 @@
     "DMEGC 715"
    ],
    "nome": "Fortlev Solar",
-   "resumo": "Módulos e inversores confirmados no catálogo público (amostra de 15 de 381 itens). Estruturas Lastro Solar e Aquafort confirmadas.",
+   "resumo": "Catálogo público (amostra de 15 de 381 itens) reconfirma Leapton 630, Helius 620, DMEGC 620/715, Growatt 7,3 kW, Deye e FoxESS híbridos 6 kW e Hoymiles micro 2,25 kW. Itens fora da amostra mantidos da verificação anterior.",
    "sugestao": null,
    "travado": false,
-   "verificadoEm": "2026-10-28"
+   "verificadoEm": "2026-11-03"
   },
   {
    "est": [
@@ -50,7 +52,10 @@
    ],
    "fontes": [
     "https://belenergy.com.br/",
-    "https://canalsolar.com.br/belenergy-se-consolida-como-a-maior-distribuidora-deye-da-america-latina/"
+    "https://canalsolar.com.br/belenergy-se-consolida-como-a-maior-distribuidora-deye-da-america-latina/",
+    "https://canalsolar.com.br/belenergy-expande-portfolio-microinversores-hoymiles/",
+    "https://canalsolar.com.br/es/belenergy-firma-un-memorando-de-entendimiento-con-huawei/",
+    "https://canalsolar.com.br/hyxi-parceria-belenergy-brasil/"
    ],
    "inv": [
     "Deye: 3,5,6,8,10,12,15,20,25,30,50",
@@ -58,8 +63,11 @@
     "Growatt: 3,5,6,8,10,12,15,20,25,30,40,50,60,75",
     "Sungrow: 3,4,5,6,8,10,12,15,20,25,30,40,50",
     "FoxESS: 3,5,6,8,10,12,15,20,25,30,50",
+    "Huawei: 3,4,5,6,8,10,12,15,20,30,50",
     "Auxsol: 3,5,6,7.5,10",
-    "Deye (micro): 2"
+    "Deye (micro): 2",
+    "Hoymiles (micro): 2.25",
+    "HYXI (micro): 2"
    ],
    "mod": [
     "Trina Solar 610",
@@ -68,10 +76,10 @@
     "Astronergy 620"
    ],
    "nome": "Belenus",
-   "resumo": "Venda solar pela BelEnergy (grupo Belenus). Marcas confirmadas pelos logos do site; potências dos módulos e tamanhos dos inversores são estimados.",
+   "resumo": "Venda solar pela BelEnergy (grupo Belenus). Marcas confirmadas pelos logos do site e notícias; HYXI adicionada (parceria de distribuição de mai/2026, linha micro e potência estimadas). Potências dos módulos e tamanhos dos inversores são estimados.",
    "sugestao": null,
    "travado": false,
-   "verificadoEm": "2026-10-28"
+   "verificadoEm": "2026-11-03"
   },
   {
    "est": [
@@ -91,7 +99,9 @@
     "Auxsol: 3,5,6,7.5,10",
     "Solis: 3,4,5,6,8,10,15,20,25,30,40,50,60,75",
     "GoodWe: 3,5,6,8,10,15,20,25,30,50",
+    "GoodWe (híbrido): 3.6,5,6",
     "Solplanet: 3,5,6,8,10,15,20,25,30,50",
+    "Solplanet (híbrido): 3,3.6,5,6",
     "Sofar: 3,5,6,8,10,12,15,20,25,30,50",
     "Tsuness (micro): 2.25,3",
     "Deye (micro): 2.25"
@@ -121,10 +131,10 @@
     "Eging 700"
    ],
    "nome": "Fotus",
-   "resumo": "Módulos com potências confirmados no portfólio. Auxsol e microinversores confirmados; tamanhos de Solis, GoodWe, Solplanet e Sofar estimados.",
+   "resumo": "Módulos com potências confirmados no portfólio. Auxsol, Solis S5/S6 e microinversores (Tsuness, Deye) confirmados; híbridos GoodWe ES-G2 e Solplanet H-S2 adicionados (linhas confirmadas, potências estimadas); demais tamanhos de Solis, GoodWe, Solplanet e Sofar estimados.",
    "sugestao": null,
    "travado": false,
-   "verificadoEm": "2026-10-28"
+   "verificadoEm": "2026-11-03"
   },
   {
    "est": [
@@ -152,10 +162,10 @@
     "Leapton 700"
    ],
    "nome": "Sou Energy",
-   "resumo": "Marcas de inversor confirmadas pelas páginas do site (Solplanet, Solis, Huawei, Auxsol). Leapton confirmada; potências e tamanhos estimados.",
+   "resumo": "Solplanet ASW 50K confirmado no site; Solis, Huawei e Auxsol mantidos de páginas do site. Leapton confirmada; potências dos módulos e demais tamanhos estimados.",
    "sugestao": null,
    "travado": false,
-   "verificadoEm": "2026-10-28"
+   "verificadoEm": "2026-11-03"
   },
   {
    "est": [
@@ -177,7 +187,8 @@
     "Sungrow: 3,4,5,6,8,10,12,15,20,25,30,40,50",
     "GoodWe: 3,5,6,8,10,15,20,25,30,50",
     "Sofar: 3,5,6,8,10,12,15,20,25,30,50",
-    "Deye: 3,5,6,8,10,12,15,20,25,30,50"
+    "Deye: 3,5,6,8,10,12,15,20,25,30,50",
+    "Auxsol: 3,4,5,6,7,7.5,8,10,12,15,17,20,25,50,60,80"
    ],
    "mod": [
     "JA Solar 610",
@@ -188,10 +199,10 @@
     "BYD 610"
    ],
    "nome": "RB Solar",
-   "resumo": "Marcas confirmadas por diretório do setor (ENF); potências e tamanhos estimados. Estruturas Solar Group e Pratyc.",
+   "resumo": "Inversores Auxsol reconfirmados no site próprio (faixas 3–6, 7–8, 7,5, 10–15, 17–25 e 50–80 kW; tamanhos intermediários estimados). Demais marcas por diretório do setor (ENF); potências e tamanhos estimados.",
    "sugestao": null,
    "travado": false,
-   "verificadoEm": "2026-10-28"
+   "verificadoEm": "2026-11-03"
   }
  ]
 }
