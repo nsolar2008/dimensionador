@@ -25,7 +25,7 @@
   --gold:#e99902; --gold-hover:#d18700; --gold-ink:#000142; --gold-soft:#fdf2da;
   --on-navy:#ffffff; --on-navy-muted:#b8bbdb;
   --ok:#5a6f42; --ok-soft:#eef2e6; --info:#4f84bd; --warn:#a4500b; --warn-soft:#fbeee2;
-  --sel-bg:#000142; --sel-fg:#ffffff; --num-bg:#000142; --num-fg:#ffffff; --focus:#141a5e; --check:#000142; --link:#141a5e;
+  --sel-bg:#000142; --sel-fg:#ffffff; --ph-fg:#000142; --num-bg:#000142; --num-fg:#ffffff; --focus:#141a5e; --check:#000142; --link:#141a5e;
   --f-display:"Red Hat Display","Segoe UI",system-ui,sans-serif;
   --f-body:"Red Hat Text",system-ui,-apple-system,"Segoe UI",sans-serif;
   --r-sm:7px; --r:12px; --r-lg:18px;
@@ -35,13 +35,13 @@
   --ink:#eef0fa; --muted:#a3a7c9; --navy:#000142; --navy-2:#1b2170; --bar:#5d66cc;
   --gold:#f2a91e; --gold-hover:#ffbb3a; --gold-ink:#000142; --gold-soft:#2b2410;
   --on-navy:#ffffff; --on-navy-muted:#b8bbdb;
-  --ok:#a9bd8a; --ok-soft:#1a2414; --info:#a8dcff; --warn:#f0a35e; --warn-soft:#2c1c0e; --sel-bg:#e6e8f8; --sel-fg:#000142; --num-bg:#f2a91e; --num-fg:#000142; --focus:#f2a91e; --check:#f2a91e; --link:#eef0fa; color-scheme:dark}}
+  --ok:#a9bd8a; --ok-soft:#1a2414; --info:#a8dcff; --warn:#f0a35e; --warn-soft:#2c1c0e; --sel-bg:#e6e8f8; --sel-fg:#000142; --ph-fg:#f2a91e; --num-bg:#f2a91e; --num-fg:#000142; --focus:#f2a91e; --check:#f2a91e; --link:#eef0fa; color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#05061a; --surface:#0c0e2b; --sunk:#12153a; --line:#232750; --line-strong:#363b6b;
   --ink:#eef0fa; --muted:#a3a7c9; --navy:#000142; --navy-2:#1b2170; --bar:#5d66cc;
   --gold:#f2a91e; --gold-hover:#ffbb3a; --gold-ink:#000142; --gold-soft:#2b2410;
   --on-navy:#ffffff; --on-navy-muted:#b8bbdb;
-  --ok:#a9bd8a; --ok-soft:#1a2414; --info:#a8dcff; --warn:#f0a35e; --warn-soft:#2c1c0e; --sel-bg:#e6e8f8; --sel-fg:#000142; --num-bg:#f2a91e; --num-fg:#000142; --focus:#f2a91e; --check:#f2a91e; --link:#eef0fa; color-scheme:dark}
+  --ok:#a9bd8a; --ok-soft:#1a2414; --info:#a8dcff; --warn:#f0a35e; --warn-soft:#2c1c0e; --sel-bg:#e6e8f8; --sel-fg:#000142; --ph-fg:#f2a91e; --num-bg:#f2a91e; --num-fg:#000142; --focus:#f2a91e; --check:#f2a91e; --link:#eef0fa; color-scheme:dark}
 
 *{box-sizing:border-box}
 body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
@@ -106,6 +106,12 @@ textarea{min-height:120px;font-size:14.5px;line-height:1.45;resize:vertical}
 .seg button:hover{color:var(--ink)}
 .seg button[aria-pressed="true"]{background:var(--sel-bg);color:var(--sel-fg)}
 
+.seg-sub{margin-top:6px}
+.seg-sub button{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15}
+.seg-sub button span{font-size:11.5px;font-weight:500;opacity:.75}
+#ligInfo.warn{color:var(--warn);background:var(--warn-soft);border-radius:6px;padding:8px 10px;font-weight:500}
+.ph{display:inline-block;font-size:11.5px;font-weight:700;border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:1px;background:var(--sunk);color:var(--muted)}
+.ph.tri{background:var(--gold-soft);color:var(--ph-fg)}
 .ac{position:relative}
 .ac-list{position:absolute;z-index:25;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:var(--surface);
   border:1px solid var(--line-strong);border-radius:var(--r-sm);box-shadow:0 12px 32px rgba(0,1,66,.16);max-height:320px;overflow-y:auto}
@@ -348,6 +354,20 @@ details.company .q-grid{padding:4px 14px 16px}
       </div>
       <hr class="sep">
       <div class="field">
+        <span class="label">Ligação da unidade consumidora</span>
+        <div class="seg" role="group" aria-label="Ligação da unidade consumidora">
+          <button type="button" id="ligMono" aria-pressed="true">Monofásica</button>
+          <button type="button" id="ligBi" aria-pressed="false">Bifásica</button>
+          <button type="button" id="ligTri" aria-pressed="false">Trifásica</button>
+        </div>
+        <div class="seg seg-sub" role="group" aria-label="Tensão da rede trifásica" id="tensaoBox" hidden>
+          <button type="button" id="v380" aria-pressed="true">380 V <span>rede 220/380</span></button>
+          <button type="button" id="v220" aria-pressed="false">220 V <span>rede 127/220</span></button>
+        </div>
+        <small id="ligInfo"></small>
+      </div>
+      <hr class="sep">
+      <div class="field">
         <span class="label">Dimensionar a partir de</span>
         <div class="seg" role="group" aria-label="Dimensionar a partir de">
           <button type="button" id="modeKwh" aria-pressed="true">Consumo</button>
@@ -498,7 +518,7 @@ details.company .q-grid{padding:4px 14px 16px}
       </div>
     </div>
     <details class="howto"><summary>Como preencher</summary>
-      <p>Módulos: um modelo por linha, com a marca e a potência em watts (ex.: LONGi 620). Inversores: a marca, dois-pontos e as potências em kW separadas por vírgula (ex.: Sungrow: 3, 5, 8, 10). Marque microinversores com "(micro)" e híbridos com "(híbrido)" depois da marca. Estruturas: um tipo por linha.</p>
+      <p>Módulos: um modelo por linha, com a marca e a potência em watts (ex.: LONGi 620). Inversores: a marca, dois-pontos e as potências em kW separadas por vírgula (ex.: Sungrow: 3, 5, 8, 10). Depois da marca, entre parênteses, indique a fase: "(mono)" para monofásico 220 V, "(tri)" para trifásico 380 V e "(tri 220V)" para trifásico 220 V (ex.: Solis (tri): 15, 20, 25). Para microinversores e híbridos, use "(micro)" e "(híbrido)", junto da fase quando for trifásico, como "(híbrido tri)". Linhas sem fase contam como monofásico até 10 kW e trifásico 380 V acima disso. Estruturas: um tipo por linha.</p>
     </details>
     <div class="cat-grid" id="catEditors"></div>
   </section>
@@ -511,39 +531,249 @@ details.company .q-grid{padding:4px 14px 16px}
 let BRAND={};try{BRAND=JSON.parse(document.getElementById("brandData").textContent)}catch(e){}
 const EST_BASE = ["Telhado cerâmico / colonial","Telhado de fibrocimento (madeira)","Telhado de fibrocimento (metálica)","Telhado metálico trapezoidal (mini trilho)","Telhado metálico ondulado","Laje","Solo"];
 const DEFAULT_CAT = {
-  "Fortlev Solar": {
-    mod: ["Leapton 630","Helius 620","Helius 630","DMEGC 620","DMEGC 715"],
-    inv: ["Sungrow: 3,4,5,6,10","Growatt: 7.3","FoxESS: 10","Deye (híbrido): 6","Livoltek (híbrido): 6","Hoymiles (micro): 2.25","NEP (micro): 2.5","Sungrow (micro): 2.5"],
-    est: ["Telhado cerâmico / colonial","Telhado de fibrocimento (madeira)","Telhado de fibrocimento (metálica)","Telhado metálico trapezoidal (mini trilho)","Laje – Lastro Solar (polietileno)","Solo","Flutuante – Aquafort"]
-  },
-  "Belenus": {
-    mod: ["Trina Solar 610","Trina Solar 620","Astronergy 610","Astronergy 620"],
-    inv: ["Deye: 3,5,6,8,10,12,15,20,25,30,50","Solis: 3,4,5,6,8,10,15,20,25,30,40,50,60,75","Growatt: 3,5,6,8,10,12,15,20,25,30,40,50,60,75","Sungrow: 3,4,5,6,8,10,12,15,20,25,30,40,50","FoxESS: 3,5,6,8,10,12,15,20,25,30,50","Auxsol: 3,5,6,7.5,10","Deye (micro): 2"],
-    est: EST_BASE.slice()
-  },
-  "Fotus": {
-    mod: ["Astronergy 600","DAH Solar 700","Era Solar 610","Era Solar 700","Hanersun 610","Jinko Solar 580","Jinko Solar 585","Jinko Solar 590","LONGi 600","LONGi 605","LONGi 610","LONGi 615","LONGi 620","LONGi 625","Renepv 700","Ronma 585","Solar N Plus 570","Solar N Plus 580","Solar N Plus 600","Sunergy 700","Sunova 610","Eging 700"],
-    inv: ["Auxsol: 3,5,6,7.5,10","Solis: 3,4,5,6,8,10,15,20,25,30,40,50,60,75","GoodWe: 3,5,6,8,10,15,20,25,30,50","Solplanet: 3,5,6,8,10,15,20,25,30,50","Sofar: 3,5,6,8,10,12,15,20,25,30,50","Tsuness (micro): 2.25,3","Deye (micro): 2.25"],
-    est: EST_BASE.slice()
-  },
-  "Sou Energy": {
-    mod: ["Leapton 630","Leapton 700"],
-    inv: ["Solplanet: 3,5,6,8,10,15,20,25,30,50","Solis: 3,4,5,6,8,10,15,20,25,30,40,50,60,75","Huawei: 3,4,5,6,8,10,12,15,20,30,50","Auxsol: 3,5,6,7.5,10"],
-    est: EST_BASE.concat(["Estrutura em fibra de vidro (fabricação própria)"])
-  },
-  "RB Solar": {
-    mod: ["JA Solar 610","LONGi 620","Znshine 620","DMEGC 620","Helius 620","BYD 610"],
-    inv: ["Sungrow: 3,4,5,6,8,10,12,15,20,25,30,40,50","GoodWe: 3,5,6,8,10,15,20,25,30,50","Sofar: 3,5,6,8,10,12,15,20,25,30,50","Deye: 3,5,6,8,10,12,15,20,25,30,50"],
-    est: EST_BASE.concat(["Estrutura Solar Group","Estrutura Pratyc"])
-  }
+ "Fortlev Solar": {
+  "mod": [
+   "JA Solar 735",
+   "Ronma 730",
+   "Leapton 630",
+   "Helius 620",
+   "Helius 630",
+   "DMEGC 620",
+   "DMEGC 715"
+  ],
+  "inv": [
+   "Sungrow (mono): 3,4,5,6,10",
+   "Sungrow (tri): 5,8,10,12,15,20,25,30,40,50",
+   "Growatt (mono): 7.3",
+   "Growatt (tri): 10.5",
+   "Growatt (híbrido): 6,7.5,12",
+   "Solis (tri): 15,20,37.5,40,60,75",
+   "FoxESS (tri): 10,10.5",
+   "FoxESS (híbrido): 6",
+   "Deye (híbrido): 6",
+   "Livoltek (híbrido): 6",
+   "Hoymiles (micro): 1.875,2.25,2.5",
+   "NEP (micro): 2.5",
+   "Sungrow (micro): 2.5"
+  ],
+  "est": [
+   "Telhado cerâmico / colonial",
+   "Telhado de fibrocimento (madeira)",
+   "Telhado de fibrocimento (metálica)",
+   "Telhado metálico trapezoidal (mini trilho)",
+   "Laje – Lastro Solar (polietileno)",
+   "Solo",
+   "Flutuante – Aquafort"
+  ]
+ },
+ "Belenus": {
+  "mod": [
+   "Trina Solar 610",
+   "Trina Solar 620",
+   "Astronergy 610",
+   "Astronergy 620"
+  ],
+  "inv": [
+   "Deye (mono): 3,5,6,8,10",
+   "Deye (tri): 5,8,10,12,15,20,25,30,50",
+   "Deye (tri 220V): 6,8",
+   "Solis (mono): 3,4,5,6,8,10",
+   "Solis (tri): 5,8,10,15,20,25,30,40,50,60,75",
+   "Solis (tri 220V): 15,20,25,30,37.5",
+   "Growatt (mono): 3,5,6,8,10",
+   "Growatt (tri): 5,8,10,12,15,20,25,30,40,50,60,75",
+   "Growatt (tri 220V): 50,60,75",
+   "Sungrow (mono): 3,4,5,6,8,10",
+   "Sungrow (tri): 5,8,10,12,15,20,25,30,40,50",
+   "FoxESS (mono): 3,5,6",
+   "FoxESS (tri): 5,8,10,12,15,20,25",
+   "Huawei (mono): 3,4,5,6",
+   "Huawei (tri): 5,8,10,12,15,20,30,40,50",
+   "Auxsol (mono): 3,5,6,7.5,10",
+   "Auxsol (tri): 10,12,15,17,20,25,50",
+   "Deye (micro): 2",
+   "Hoymiles (micro): 2.25",
+   "HYXI (micro): 2"
+  ],
+  "est": [
+   "Telhado cerâmico / colonial",
+   "Telhado de fibrocimento (madeira)",
+   "Telhado de fibrocimento (metálica)",
+   "Telhado metálico trapezoidal (mini trilho)",
+   "Telhado metálico ondulado",
+   "Laje",
+   "Solo"
+  ]
+ },
+ "Fotus": {
+  "mod": [
+   "Astronergy 600",
+   "DAH Solar 700",
+   "Era Solar 610",
+   "Era Solar 700",
+   "Hanersun 610",
+   "Jinko Solar 580",
+   "Jinko Solar 585",
+   "Jinko Solar 590",
+   "LONGi 600",
+   "LONGi 605",
+   "LONGi 610",
+   "LONGi 615",
+   "LONGi 620",
+   "LONGi 625",
+   "Renepv 700",
+   "Ronma 585",
+   "Solar N Plus 570",
+   "Solar N Plus 580",
+   "Solar N Plus 600",
+   "Sunergy 700",
+   "Sunova 610",
+   "Eging 700"
+  ],
+  "inv": [
+   "Auxsol (mono): 3,5,6,7.5,10",
+   "Solis (mono): 3,4,5,6,8,10",
+   "Solis (tri): 5,8,10,15,20,25,30,40,50,60,75",
+   "Solis (tri 220V): 15,20,25,30,37.5",
+   "GoodWe (mono): 3,5,6,8,10",
+   "GoodWe (tri): 5,8,10,15,20,25,30,50",
+   "GoodWe (híbrido): 3.6,5,6",
+   "Solplanet (mono): 3,5,6,8,10",
+   "Solplanet (tri): 5,8,10,15,20,25,30,50",
+   "Solplanet (tri 220V): 25",
+   "Solplanet (híbrido): 3,3.6,5,6",
+   "Sofar (mono): 3,5,6",
+   "Sofar (tri): 5,8,10,12,15,20,25,30,50",
+   "Tsuness (micro): 2.25,3",
+   "Deye (micro): 2.25"
+  ],
+  "est": [
+   "Telhado cerâmico / colonial",
+   "Telhado de fibrocimento (madeira)",
+   "Telhado de fibrocimento (metálica)",
+   "Telhado metálico trapezoidal (mini trilho)",
+   "Telhado metálico ondulado",
+   "Laje",
+   "Solo"
+  ]
+ },
+ "Sou Energy": {
+  "mod": [
+   "Leapton 630",
+   "Leapton 700"
+  ],
+  "inv": [
+   "Solplanet (mono): 3,5,6,8,10",
+   "Solplanet (tri): 5,8,10,15,20,25,30,50",
+   "Solplanet (tri 220V): 25",
+   "Solis (mono): 3,4,5,6,8,10",
+   "Solis (tri): 5,8,10,15,20,25,30,40,50,60,75",
+   "Solis (tri 220V): 15,20,25,30,37.5",
+   "Huawei (mono): 3,4,5,6",
+   "Huawei (tri): 5,8,10,12,15,20,30,40,50",
+   "Auxsol (mono): 3,5,6,7.5,10"
+  ],
+  "est": [
+   "Telhado cerâmico / colonial",
+   "Telhado de fibrocimento (madeira)",
+   "Telhado de fibrocimento (metálica)",
+   "Telhado metálico trapezoidal (mini trilho)",
+   "Telhado metálico ondulado",
+   "Laje",
+   "Solo",
+   "Estrutura em fibra de vidro (fabricação própria)"
+  ]
+ },
+ "RB Solar": {
+  "mod": [
+   "JA Solar 610",
+   "LONGi 620",
+   "Znshine 620",
+   "DMEGC 620",
+   "Helius 620",
+   "BYD 610"
+  ],
+  "inv": [
+   "Sungrow (mono): 3,4,5,6,8,10",
+   "Sungrow (tri): 5,8,10,12,15,20,25,30,40,50",
+   "GoodWe (mono): 3,5,6,8,10",
+   "GoodWe (tri): 5,8,10,15,20,25,30,50",
+   "Sofar (mono): 3,5,6",
+   "Sofar (tri): 5,8,10,12,15,20,25,30,50",
+   "Deye (mono): 3,5,6,8,10",
+   "Deye (tri): 5,8,10,12,15,20,25,30,50",
+   "Deye (tri 220V): 6,8",
+   "Auxsol (mono): 3,4,5,6,7,7.5,8,10",
+   "Auxsol (tri): 10,12,15,17,20,25,50,60,80"
+  ],
+  "est": [
+   "Telhado cerâmico / colonial",
+   "Telhado de fibrocimento (madeira)",
+   "Telhado de fibrocimento (metálica)",
+   "Telhado metálico trapezoidal (mini trilho)",
+   "Telhado metálico ondulado",
+   "Laje",
+   "Solo",
+   "Estrutura Solar Group",
+   "Estrutura Pratyc"
+  ]
+ }
 };
 const DIST_ID = {"Fortlev Solar":"fortlev","Belenus":"belenus","Fotus":"fotus","Sou Energy":"souenergy","RB Solar":"rbsolar"};
 const DEFAULT_META = {
-  "Fortlev Solar": {verificadoEm:"2026-10-28", resumo:"Módulos e inversores confirmados no catálogo público (amostra de 15 de 381 itens). Estruturas Lastro Solar e Aquafort confirmadas.", fontes:["https://www.fortlevsolar.com.br/produtos","https://canalsolar.com.br/fortlev-solar-lanca-estrutura-100-em-polietileno-para-montagem-de-paineis/"]},
-  "Belenus": {verificadoEm:"2026-10-28", resumo:"Venda solar pela BelEnergy (grupo Belenus). Marcas confirmadas pelos logos do site; potências dos módulos e tamanhos dos inversores são estimados.", fontes:["https://belenergy.com.br/","https://canalsolar.com.br/belenergy-se-consolida-como-a-maior-distribuidora-deye-da-america-latina/"]},
-  "Fotus": {verificadoEm:"2026-10-28", resumo:"Módulos com potências confirmados no portfólio. Auxsol e microinversores confirmados; tamanhos de Solis, GoodWe, Solplanet e Sofar estimados.", fontes:["https://energia.fotus.com.br/portifolio-de-produtos/","https://fotus.com.br/"]},
-  "Sou Energy": {verificadoEm:"2026-10-28", resumo:"Marcas de inversor confirmadas pelas páginas do site (Solplanet, Solis, Huawei, Auxsol). Leapton confirmada; potências e tamanhos estimados.", fontes:["https://souenergy.com.br/","https://canalsolar.com.br/robos-e-modulos-de-700-w-serao-destaques-da-sou-energy-na-intersolar/"]},
-  "RB Solar": {verificadoEm:"2026-10-28", resumo:"Marcas confirmadas por diretório do setor (ENF); potências e tamanhos estimados. Estruturas Solar Group e Pratyc.", fontes:["https://www.enfsolar.com/rb-solar","https://www.rbsolar.com.br/"]}
+ "Fortlev Solar": {
+  "verificadoEm": "2026-11-23",
+  "resumo": "Catálogo público (amostra de 15 de 401 itens) traz novidades: módulo Ronma 730 W e híbridos Growatt SPE 6, 7,5 e 12 kW; reconfirma JA Solar 735 W, Growatt 10,5 kW, Hoymiles 1,875 e 2,5 kW e Solis S6 (15–60 kW). Demais módulos, Sungrow, FoxESS, Deye, Livoltek, NEP e estruturas fora da amostra, mantidos da verificação anterior. Inversores separados por fase: Solis 15–75 kW e FoxESS 10–10,5 kW são trifásicos 380 V; linha trifásica Sungrow (5–50 kW) adicionada como estimativa.",
+  "fontes": [
+   "https://www.fortlevsolar.com.br/produtos",
+   "https://canalsolar.com.br/fortlev-solar-lanca-estrutura-100-em-polietileno-para-montagem-de-paineis/",
+   "https://canalsolar.com.br/fortlev-hoymiles-parceria-ampliar-atuacao-mercado-brasileiro/",
+   "https://canalsolar.com.br/inversores-trifasicos-de-ultima-geracao-para-redes-de-220-v-ou-380-v/"
+  ]
+ },
+ "Belenus": {
+  "verificadoEm": "2026-11-23",
+  "resumo": "Venda solar pela BelEnergy (grupo Belenus). Logos do site reconfirmam Trina, Astronergy, Solis, Growatt, FoxESS, Sungrow, Auxsol e Huawei; Deye, Hoymiles e HYXI mantidos por notícias. Sem novidades (acordos com Sofar e Canadian são notícias antigas, sem confirmação atual). Potências dos módulos e tamanhos dos inversores são estimados. Inversores separados por fase com base nas linhas dos fabricantes: monofásicos até 10 kW, trifásicos 380 V e trifásicos 220 V (Deye 6–8 kW, Solis 15–37,5 kW, Growatt 50–75 kW); tamanhos estimados.",
+  "fontes": [
+   "https://belenergy.com.br/",
+   "https://canalsolar.com.br/belenergy-se-consolida-como-a-maior-distribuidora-deye-da-america-latina/",
+   "https://canalsolar.com.br/belenergy-expande-portfolio-microinversores-hoymiles/",
+   "https://canalsolar.com.br/es/belenergy-firma-un-memorando-de-entendimiento-con-huawei/",
+   "https://canalsolar.com.br/hyxi-parceria-belenergy-brasil/",
+   "https://canalsolar.com.br/inversores-trifasicos-de-ultima-geracao-para-redes-de-220-v-ou-380-v/",
+   "https://pt.deyeinverter.com/deyeinverter/2025/08/21/【b】datasheet_sun-6-8k-g06-lv_20250805_pt.pdf"
+  ]
+ },
+ "Fotus": {
+  "verificadoEm": "2026-11-23",
+  "resumo": "Portfólio reconfirmado sem mudanças: módulos com potências confirmados; Auxsol, Solis, GoodWe, Solplanet e microinversores Tsuness e Deye confirmados; híbridos GoodWe ES-G2 e Solplanet H-S2 com potências estimadas; tamanhos de Solis, GoodWe, Solplanet e Sofar estimados. Inversores separados por fase com base nas linhas dos fabricantes: monofásicos até 10 kW, trifásicos 380 V e trifásicos 220 V (Solis 15–37,5 kW, Solplanet 25 kW); tamanhos estimados.",
+  "fontes": [
+   "https://energia.fotus.com.br/portifolio-de-produtos/",
+   "https://fotus.com.br/",
+   "https://canalsolar.com.br/inversores-trifasicos-de-ultima-geracao-para-redes-de-220-v-ou-380-v/",
+   "https://pt.deyeinverter.com/deyeinverter/2025/08/21/【b】datasheet_sun-6-8k-g06-lv_20250805_pt.pdf"
+  ]
+ },
+ "Sou Energy": {
+  "verificadoEm": "2026-11-23",
+  "resumo": "Site reconfirma apenas Solplanet ASW 50K; Solis, Huawei, Auxsol e Leapton mantidos de verificações anteriores. Potências dos módulos e demais tamanhos estimados. Sem novidades publicadas. Inversores separados por fase com base nas linhas dos fabricantes: monofásicos até 10 kW, trifásicos 380 V e trifásicos 220 V (Solis 15–37,5 kW, Solplanet 25 kW); tamanhos estimados.",
+  "fontes": [
+   "https://souenergy.com.br/",
+   "https://canalsolar.com.br/robos-e-modulos-de-700-w-serao-destaques-da-sou-energy-na-intersolar/",
+   "https://canalsolar.com.br/inversores-trifasicos-de-ultima-geracao-para-redes-de-220-v-ou-380-v/",
+   "https://pt.deyeinverter.com/deyeinverter/2025/08/21/【b】datasheet_sun-6-8k-g06-lv_20250805_pt.pdf"
+  ]
+ },
+ "RB Solar": {
+  "verificadoEm": "2026-11-23",
+  "resumo": "Inversores Auxsol reconfirmados no site próprio (faixas 3–6, 7–8, 7,5, 10–15, 17–25 e 50–80 kW; tamanhos intermediários estimados). Demais marcas por diretório do setor (ENF); potências e tamanhos estimados. Sem novidades publicadas. Inversores separados por fase: Auxsol trifásico 10–80 kW conforme o site; demais marcas com monofásicos até 10 kW, trifásicos 380 V e Deye trifásico 220 V (6–8 kW); tamanhos estimados.",
+  "fontes": [
+   "https://www.enfsolar.com/rb-solar",
+   "https://www.rbsolar.com.br/",
+   "https://canalsolar.com.br/inversores-trifasicos-de-ultima-geracao-para-redes-de-220-v-ou-380-v/",
+   "https://pt.deyeinverter.com/deyeinverter/2025/08/21/【b】datasheet_sun-6-8k-g06-lv_20250805_pt.pdf"
+  ]
+ }
 };
 const DISTS = Object.keys(DEFAULT_CAT);
 const store = {
@@ -564,12 +794,45 @@ function parseMods(lines){
     return {marca:m[1].trim(), w:parseFloat(m[2].replace(",","."))};
   }).filter(x=>x&&x.w>0);
 }
+/* Inversores: "Marca (tags): potências em kW".
+   Tags: mono, tri (380 V), tri 220V, micro, híbrido. Sem tag de fase: até 10 kW conta como
+   monofásico 220 V e acima de 10 kW como trifásico 380 V. Micro e híbrido sem fase: monofásico. */
+const semAcento = s => String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function parseInvs(lines){
-  return lines.map(l=>l.trim()).filter(Boolean).map(l=>{
-    const i=l.indexOf(":"); if(i<0) return null;
+  const out=[], byKey={};
+  const add=o=>{ if(byKey[o.marca]){ const e=byKey[o.marca]; e.sizes=[...new Set(e.sizes.concat(o.sizes))].sort((a,b)=>a-b); } else { byKey[o.marca]=o; out.push(o); } };
+  (lines||[]).map(l=>String(l).trim()).filter(Boolean).forEach(l=>{
+    const i=l.indexOf(":"); if(i<0) return;
+    const key=l.slice(0,i).trim();
     const sizes=l.slice(i+1).split(/[,;\s]+/).map(s=>parseFloat(s.replace(",","."))).filter(n=>n>0).sort((a,b)=>a-b);
-    return sizes.length?{marca:l.slice(0,i).trim(), sizes}:null;
-  }).filter(Boolean);
+    if(!sizes.length) return;
+    const m=key.match(/^(.*?)\s*\((.*)\)\s*$/);
+    const nome=(m?m[1]:key).trim(), tags=semAcento(m?m[2]:"");
+    const micro=/micro/.test(tags), hib=/hibrid/.test(tags);
+    const tipo=micro?"micro":hib?"híbrido":"";
+    if(/tri/.test(tags)) add({marca:key,nome,fase:"tri",v:/220/.test(tags)?220:380,tipo,sizes});
+    else if(/mono/.test(tags)||micro||hib) add({marca:key,nome,fase:"mono",v:220,tipo,sizes});
+    else {
+      const mo=sizes.filter(s=>s<=10), tr=sizes.filter(s=>s>10);
+      if(mo.length) add({marca:key,nome,fase:"mono",v:220,tipo,sizes:mo});
+      if(tr.length) add({marca:key+" (tri)",nome,fase:"tri",v:380,tipo,sizes:tr});
+    }
+  });
+  return out;
+}
+/* Ligação da unidade: mono e bifásica usam inversores monofásicos de 220 V;
+   trifásica aceita trifásicos da mesma tensão e também monofásicos (sistemas menores). */
+let REDE = Object.assign({lig:"mono",v:380}, store.get("fv_rede",{}));
+const compat = inv => REDE.lig==="tri" ? (inv.fase==="mono" || inv.v===REDE.v) : inv.fase==="mono";
+const faseTxt = inv => inv.fase==="tri" ? `trifásico ${inv.v} V` : "monofásico 220 V";
+const ligTxt = () => REDE.lig==="tri" ? `Trifásica ${REDE.v} V` : REDE.lig==="bi" ? "Bifásica" : "Monofásica";
+const invNome = inv => `${inv.nome}${inv.tipo?" "+inv.tipo:""}`;
+// menos unidades primeiro; depois inversor comum antes de híbrido e micro; depois relação kWp/kWac perto de 1,2
+const rankInv = (a,b) => (a.n-b.n) || ((a.tipo?1:0)-(b.tipo?1:0)) || (Math.abs(a.ratio-1.2)-Math.abs(b.ratio-1.2));
+const ligMin = () => { const t=ligTxt(); return t.charAt(0).toLowerCase()+t.slice(1); };
+function compatInvs(d){
+  const L=parseInvs(CAT[d].inv).filter(compat);
+  return REDE.lig==="tri" ? L.filter(i=>i.fase==="tri").concat(L.filter(i=>i.fase!=="tri")) : L;
 }
 
 /* Escolhe a menor potência que respeita o oversizing; se não couber, usa várias unidades da maior */
@@ -578,7 +841,7 @@ function pickInverter(inv, kwp, overMax){
   let s = inv.sizes.find(x=>x>=need);
   let n = 1;
   if(!s){ s = inv.sizes[inv.sizes.length-1]; n = Math.ceil(need/s); }
-  return {marca:inv.marca, kw:s, n, ratio:kwp/(s*n)};
+  return {marca:inv.marca, nome:inv.nome, tipo:inv.tipo, fase:inv.fase, v:inv.v, kw:s, n, ratio:kwp/(s*n)};
 }
 
 function params(){
@@ -595,12 +858,12 @@ function params(){
 function compute(){
   const p = params();
   const out = DISTS.map(d=>{
-    const mods = parseMods(CAT[d].mod), invs = parseInvs(CAT[d].inv);
+    const mods = parseMods(CAT[d].mod), invs = compatInvs(d);
     const rows = mods.map(m=>{
       const qty = Math.max(1, Math.ceil(p.kwpNeed*1000/m.w - 1e-9));
       const kwp = qty*m.w/1000, gen = kwp*p.fator;
       const opts = invs.map(i=>pickInverter(i,kwp,p.over));
-      const best = opts.slice().sort((a,b)=>(a.n-b.n)||(Math.abs(a.ratio-1.2)-Math.abs(b.ratio-1.2)))[0];
+      const best = opts.slice().sort(rankInv)[0];
       return {...m,qty,kwp,gen,best,opts};
     }).sort((a,b)=>a.kwp-b.kwp);
     return {d,rows,invs:invs.map(i=>pickInverter(i,p.kwpNeed,p.over))};
@@ -612,7 +875,7 @@ function ratioPill(r){
   const cls = r<=1.35 && r>=0.9 ? "ok":"hi";
   return `<span class="pill ${cls}">${nf(r,2)}</span>`;
 }
-function invTxt(o){return `${o.n>1?o.n+"× ":""}${o.marca} ${nf(o.kw,o.kw%1?1:0)} kW`}
+function invTxt(o){return `${o.n>1?o.n+" × ":""}${esc(invNome(o))} ${nf(o.kw,o.kw%1?1:0)} kW<span class="ph ${o.fase==="tri"?"tri":""}">${o.fase==="tri"?"tri "+o.v+" V":"mono"}</span>`}
 
 function renderDim(R){
   const {p,out}=R;
@@ -656,7 +919,7 @@ function renderDim(R){
   const list = out.map(o=>{
     const minK = o.rows.length?Math.min(...o.rows.map(r=>r.kwp)):0;
     return `<details class="dist" data-d="${esc(o.d)}"${open.has(o.d)?" open":""}>
-      <summary><h3>${esc(o.d)}</h3><span class="d-meta">${o.rows.length} ${o.rows.length===1?"módulo":"módulos"}, ${o.invs.length} ${o.invs.length===1?"inversor":"inversores"}</span></summary>
+      <summary><h3>${esc(o.d)}</h3><span class="d-meta">${o.rows.length} ${o.rows.length===1?"módulo":"módulos"}, ${o.invs.length} ${o.invs.length===1?"linha de inversor compatível":"linhas de inversor compatíveis"}</span></summary>
       <div class="dist-body">
         <div class="tbl-wrap"><table class="resp">
           <thead><tr><th>Módulo</th><th class="num">Potência</th><th class="num">Qtd.</th><th class="num">kWp</th><th class="num">Geração (kWh/mês)</th><th>Inversor sugerido</th><th class="num">kWp/kWac</th><th><span class="sr">Ação</span></th></tr></thead>
@@ -668,7 +931,7 @@ function renderDim(R){
             <td class="c-act">${useBtn(o.d,r,"Orçar")}</td></tr>`).join("")}</tbody>
         </table></div>
         <div class="field"><span class="label">Inversores para ${nf(p.kwpNeed,2)} kWp</span>
-          <div class="chips">${o.invs.map(i=>`<span class="chip">${i.n>1?i.n+" × ":""}${esc(i.marca)} <b>${nf(i.kw,i.kw%1?1:0)} kW</b></span>`).join("")}</div></div>
+          <div class="chips">${o.invs.length?o.invs.map(i=>`<span class="chip">${i.n>1?i.n+" × ":""}${esc(invNome(i))} <b>${nf(i.kw,i.kw%1?1:0)} kW</b> ${i.fase==="tri"?"tri "+i.v+" V":"mono"}</span>`).join(""):`<span class="muted">Nenhum inversor compatível com ligação ${ligMin()} no catálogo.</span>`}</div></div>
       </div></details>`}).join("");
   $("dists").innerHTML = cmp + `<h3 class="list-h">Todos os módulos de cada distribuidora</h3><div class="dist-list">${list}</div>`;
 }
@@ -691,7 +954,7 @@ function renderQuote(){
   if(!CAT[Q.d]) Q.d = DISTS[0];
   $("qDist").innerHTML = DISTS.map(d=>`<button type="button" data-d="${esc(d)}" aria-pressed="${d===Q.d}">${esc(d)}</button>`).join("");
   const cityName = cityIdx>=0 ? `${CIDADES[cityIdx][0]} – ${CIDADES[cityIdx][1]}` : "";
-  $("qNeed").innerHTML = `Projeto: <b>${nf(p.genNeed,0)} kWh/mês</b>${cityName?` em ${esc(cityName)}`:""}, com <b>${nf(p.kwpNeed,2)} kWp</b> necessários.`;
+  $("qNeed").innerHTML = `Projeto: <b>${nf(p.genNeed,0)} kWh/mês</b>${cityName?` em ${esc(cityName)}`:""}, com <b>${nf(p.kwpNeed,2)} kWp</b> necessários. Ligação <b>${ligMin()}</b>.`;
 
   // Módulos
   const mods = parseMods(CAT[Q.d].mod);
@@ -706,18 +969,24 @@ function renderQuote(){
   $("qModInfo").textContent = Q.modW ? `${nf(kwp,2)} kWp, ${nf(kwp*p.fator,0)} kWh/mês` : "Sem módulos no catálogo";
 
   // Inversor
-  const invs = parseInvs(CAT[Q.d].inv);
-  Q.invBrand = fillSelect($("qInvBrand"), invs.map(i=>({v:i.marca,t:i.marca})), Q.invBrand);
+  const invs = compatInvs(Q.d);
+  if(!invs.some(i=>i.marca===Q.invBrand) && invs.length){
+    // escolhe o inversor compatível mais adequado ao kit
+    Q.invBrand = invs.map(i=>pickInverter(i,kwp||p.kwpNeed,p.over)).sort(rankInv)[0].marca; Q.invAuto=true;
+  }
+  Q.invBrand = fillSelect($("qInvBrand"), invs.map(i=>({v:i.marca,t:`${invNome(i)} (${faseTxt(i)})`})), Q.invBrand);
   const inv = invs.find(i=>i.marca===Q.invBrand);
+  Q.invFase = inv ? faseTxt(inv) : "";
+  Q.invNome = inv ? invNome(inv) : "";
   if(inv){
     const sug = pickInverter(inv, kwp||p.kwpNeed, p.over);
     if(Q.invAuto){ Q.invKw = sug.kw; Q.invQty = sug.n; }
     Q.invKw = parseFloat(fillSelect($("qInvKw"), inv.sizes.map(s=>({v:s,t:kwTxt(s)+" kW"+(s===sug.kw?"  (sugerido)":"")})), Q.invKw))||0;
-  } else { $("qInvKw").innerHTML=""; Q.invKw=0; }
+  } else { $("qInvKw").innerHTML=""; Q.invKw=0; Q.invNome=""; Q.invFase=""; }
   if(!(Q.invQty>0)) Q.invQty = 1;
   $("qInvQty").value = Q.invQty;
   const kwac = Q.invKw*Q.invQty, ratio = kwac ? kwp/kwac : 0;
-  $("qInvInfo").innerHTML = kwac ? `${kwTxt(kwac)} kWac, relação ${ratioPill(ratio)}` : "";
+  $("qInvInfo").innerHTML = kwac ? `${kwTxt(kwac)} kWac, relação ${ratioPill(ratio)}` : (invs.length?"":`Sem inversor para ligação ${ligMin()} nesta distribuidora`);
 
   // Estrutura
   Q.est = fillSelect($("qEst"), (CAT[Q.d].est||[]).map(e=>({v:e,t:e})), Q.est);
@@ -733,7 +1002,8 @@ function renderQuote(){
   const cons = money(Q.consumo);
   $("qSummary").innerHTML = it("Cliente",esc((Q.cliente||"").trim()||"—"))
     + it("Módulos",`${Q.modQty} × ${esc(Q.modBrand)} ${nf(Q.modW,0)} W`,`${nf(kwp,2)} kWp, ${esc(Q.d)}`)
-    + it("Inversor",`${Q.invQty>1?Q.invQty+" × ":""}${esc(Q.invBrand)} ${kwTxt(Q.invKw)} kW`, kwac?`kWp/kWac ${ratioPill(ratio)}`:"")
+    + it("Inversor",Q.invNome?`${Q.invQty>1?Q.invQty+" × ":""}${esc(Q.invNome)} ${kwTxt(Q.invKw)} kW`:"Nenhum compatível", kwac?`${esc(Q.invFase)}, kWp/kWac ${ratioPill(ratio)}`:"")
+    + it("Ligação",ligTxt())
     + it("Estrutura",esc(Q.est||"—"))
     + it("Geração",`${nf(gen,0)} kWh/mês`, cons?`${nf(gen/cons*100,0)}% do consumo`:"")
     + it("Kit",kit?brl2(kit):"—") + it("Serviço",serv?brl2(serv):"—");
@@ -750,7 +1020,8 @@ function renderQuote(){
     `Cidade: ${city} (HSP ${nf(p.hsp,2)} kWh/m²·dia)`,
     `Módulos: ${Q.modQty}x ${Q.modBrand} ${nf(Q.modW,0)} W`,
     `Potência: ${nf(kwp,2)} kWp`,
-    `Inversor: ${Q.invQty>1?Q.invQty+"x ":""}${Q.invBrand} ${kwTxt(Q.invKw)} kW`,
+    `Inversor: ${Q.invQty>1?Q.invQty+"x ":""}${Q.invNome} ${kwTxt(Q.invKw)} kW (${Q.invFase})`,
+    `Ligação: ${ligTxt()}`,
     `Estrutura: ${Q.est}`,
     `Geração estimada: ${nf(gen,0)} kWh/mês (perdas ${nf(p.perda*100,1)}%)`,
     `Kit: ${brl2(kit)}`,
@@ -902,7 +1173,7 @@ function buildPdf(){
     if(i<4) arrow(cx+10.5,y+13,cx+sw-10.5)});
   y+=52; y=sectionTitle("Equipamentos do projeto",y)+3;
   const eq=[[iPanel,"Módulos fotovoltaicos",`${Q.modQty}x ${Q.modBrand} ${num(Q.modW,0)} W`,`Potência total ${num(q.kwp)} kWp`],
-            [iInv,"Inversor",`${Q.invQty>1?Q.invQty+"x ":""}${Q.invBrand} ${kwTxt(Q.invKw)} kW`,`Relação kWp/kWac ${q.kwac?num(q.kwp/q.kwac):"-"}`],
+            [iInv,"Inversor",`${Q.invQty>1?Q.invQty+"x ":""}${Q.invNome||"-"} ${kwTxt(Q.invKw)} kW`,`${Q.invFase?Q.invFase.charAt(0).toUpperCase()+Q.invFase.slice(1)+", ":""}kWp/kWac ${q.kwac?num(q.kwp/q.kwac):"-"}`],
             [iHouse,"Estrutura de fixação",Q.est||"-","Fixação dimensionada para o telhado"]];
   if(Q.showDist) eq[2][3]=`Distribuidora: ${Q.d}`;
   eq.forEach((e,i)=>{const x=M+i*(cw+5);fill(WHITE);doc.roundedRect(x,y,cw,46,2,2,"F");stroke(LINE);doc.setLineWidth(0.3);doc.roundedRect(x,y,cw,46,2,2,"S");
@@ -913,7 +1184,7 @@ function buildPdf(){
     font(8);color(MUT);doc.text(doc.splitTextToSize(e[3],cw-8),x+4,y+38)});
   y+=56; y=sectionTitle("Ficha técnica",y)+2;
   const ft=[["Potência instalada",`${num(q.kwp)} kWp`],["Quantidade de módulos",`${Q.modQty} unidades`],["Área aproximada no telhado",`${num(area,1)} m2`],
-            ["Potência do inversor",`${kwTxt(q.kwac)} kW`],["Irradiação média (Atlas INPE)",`${num(q.p.hsp)} kWh/m2 por dia`],["Perdas consideradas",`${num(q.p.perda*100,1)}%`],
+            ["Ligação e inversor",`${ligTxt()}, ${kwTxt(q.kwac)} kW`],["Irradiação média (Atlas INPE)",`${num(q.p.hsp)} kWh/m2 por dia`],["Perdas consideradas",`${num(q.p.perda*100,1)}%`],
             ["Geração média mensal",`${num(q.gen,0)} kWh`],["Geração anual estimada",`${num(genAno,0)} kWh`]];
   ft.forEach((r,i)=>{const col=i%2,row=Math.floor(i/2),x=M+col*((W-2*M)/2+2),yy=y+row*11,w=(W-2*M)/2-2;
     fill(row%2?WHITE:NAVYT);doc.rect(x,yy,w,10,"F");font(8.5);color(MUT);doc.text(r[0],x+3,yy+6.5);font(10,"bold");color(NAVY);doc.text(r[1],x+w-3,yy+6.5,{align:"right"})});
@@ -1200,7 +1471,7 @@ function renderChart(p){
   svg.innerHTML=s;
 }
 
-function refresh(){const R=compute();renderDim(R);renderChart(R.p);renderQuote()}
+function refresh(){const R=compute();renderLig(R.p);renderDim(R);renderChart(R.p);renderQuote()}
 
 function setMode(m){
   const p=params();
@@ -1216,6 +1487,28 @@ $("modeKwh").onclick=()=>mode!=="kwh"&&setMode("kwh");
 $("modeKwp").onclick=()=>mode!=="kwp"&&setMode("kwp");
 ["valor","hsp","perda","over"].forEach(id=>$(id).addEventListener("input",refresh));
 
+function setLig(l,v){
+  if(l) REDE.lig=l; if(v) REDE.v=v; store.set("fv_rede",REDE);
+  [["ligMono","mono"],["ligBi","bi"],["ligTri","tri"]].forEach(([id,k])=>$(id).setAttribute("aria-pressed",REDE.lig===k));
+  $("v380").setAttribute("aria-pressed",REDE.v===380); $("v220").setAttribute("aria-pressed",REDE.v===220);
+  $("tensaoBox").hidden = REDE.lig!=="tri";
+  if(l||v){ Q.invBrand=""; Q.invAuto=true; }
+  refresh();
+}
+function renderLig(p){
+  const el=$("ligInfo"); const kwac=p.kwpNeed/p.over;
+  if(REDE.lig!=="tri" && kwac>10){
+    el.className="warn";
+    el.textContent=`Este sistema pede cerca de ${nf(kwac,1)} kW de inversor. Acima de 10 kW, a concessionária costuma exigir ligação trifásica. Confirme o limite com ela.`;
+  } else {
+    el.className="hint";
+    el.textContent = REDE.lig==="tri"
+      ? `Inversores trifásicos de ${REDE.v} V e, em sistemas menores, monofásicos de 220 V.`
+      : REDE.lig==="bi" ? "Inversores monofásicos de 220 V." : "Inversores monofásicos de 220 V.";
+  }
+}
+$("ligMono").onclick=()=>setLig("mono"); $("ligBi").onclick=()=>setLig("bi"); $("ligTri").onclick=()=>setLig("tri");
+$("v380").onclick=()=>setLig(null,380); $("v220").onclick=()=>setLig(null,220);
 function showView(v){
   document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x.dataset.view===v));
   ["dim","preco","cat"].forEach(k=>$("v-"+k).hidden = k!==v);
@@ -1273,6 +1566,8 @@ $("baseGhi").setAttribute("aria-pressed",base==="ghi");
   if(i<0) i = CIDADES.findIndex(c=>c[0]==="Itapetinga"&&c[1]==="BA");
   if(i>=0) applyCity(i,false);
 })();
+[["ligMono","mono"],["ligBi","bi"],["ligTri","tri"]].forEach(([id,k])=>$(id).setAttribute("aria-pressed",REDE.lig===k));
+$("v380").setAttribute("aria-pressed",REDE.v===380); $("v220").setAttribute("aria-pressed",REDE.v===220); $("tensaoBox").hidden = REDE.lig!=="tri";
 renderCat(); refresh();
 </script>
 
