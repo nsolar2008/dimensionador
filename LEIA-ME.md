@@ -1,4 +1,4 @@
-# N Solar · Dimensionador FV
+# NexVolt Engenharia Elétrica · Dimensionador FV
 
 Site estático: abra `index.html` em qualquer hospedagem (GitHub Pages, Netlify, Hostinger).
 

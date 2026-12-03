@@ -1,5 +1,5 @@
 {
- "atualizadoEm": "2026-11-27",
+ "atualizadoEm": "2026-11-30",
  "distribuidoras": [
   {
    "est": [
@@ -49,10 +49,10 @@
     "DMEGC 715"
    ],
    "nome": "Fortlev Solar",
-   "resumo": "Catálogo público (amostra de 15 de 401 itens) traz novidades: módulo Ronma 730 W e híbridos Growatt SPE 6, 7,5 e 12 kW; reconfirma JA Solar 735 W, Growatt 10,5 kW, Hoymiles 1,875 e 2,5 kW e Solis S6 (15–60 kW). Demais módulos, Sungrow, FoxESS, Deye, Livoltek, NEP e estruturas fora da amostra, mantidos da verificação anterior. Inversores trifásicos com as potências dos datasheets dos fabricantes (380 V e 220 V); a disponibilidade de cada modelo na distribuidora deve ser confirmada.",
+   "resumo": "Catálogo público (amostra de 15 de 396 itens) reconfirma Ronma 730 W, JA Solar 735 W, híbridos Growatt SPE 6, 7,5 e 12 kW, Growatt 10,5 kW, Hoymiles 1,875 e 2,5 kW e Solis S6 trifásico (15–37,5 kW em 220 V; 37,5–75 kW em 380 V). Demais módulos, Sungrow, FoxESS, Deye, Livoltek, NEP e estruturas fora da amostra, mantidos da verificação anterior. Inversores trifásicos com as potências dos datasheets dos fabricantes (380 V e 220 V); a disponibilidade de cada modelo na distribuidora deve ser confirmada.",
    "sugestao": null,
    "travado": false,
-   "verificadoEm": "2026-11-27"
+   "verificadoEm": "2026-11-30"
   },
   {
    "est": [
@@ -108,10 +108,10 @@
     "Astronergy 620"
    ],
    "nome": "Belenus",
-   "resumo": "Venda solar pela BelEnergy (grupo Belenus). Logos do site reconfirmam Trina, Astronergy, Solis, Growatt, FoxESS, Sungrow, Auxsol e Huawei; Deye, Hoymiles e HYXI mantidos por notícias. Sem novidades (acordos com Sofar e Canadian são notícias antigas, sem confirmação atual). Potências dos módulos e tamanhos dos inversores são estimados. Inversores trifásicos com as potências dos datasheets dos fabricantes (380 V e 220 V); a disponibilidade de cada modelo na distribuidora deve ser confirmada.",
+   "resumo": "Venda solar pela BelEnergy (grupo Belenus). Logos do site reconfirmam Trina, Astronergy, Solis, Growatt, FoxESS, Sungrow, Auxsol e Huawei; Deye, Hoymiles e HYXI mantidos por notícias. Sem novidades publicadas desde a última verificação. Potências dos módulos e tamanhos dos inversores são estimados. Inversores trifásicos com as potências dos datasheets dos fabricantes (380 V e 220 V); a disponibilidade de cada modelo na distribuidora deve ser confirmada.",
    "sugestao": null,
    "travado": false,
-   "verificadoEm": "2026-11-27"
+   "verificadoEm": "2026-11-30"
   },
   {
    "est": [
@@ -179,7 +179,7 @@
    "resumo": "Portfólio reconfirmado sem mudanças: módulos com potências confirmados; Auxsol, Solis, GoodWe, Solplanet e microinversores Tsuness e Deye confirmados; híbridos GoodWe ES-G2 e Solplanet H-S2 com potências estimadas; tamanhos de Solis, GoodWe, Solplanet e Sofar estimados. Inversores trifásicos com as potências dos datasheets dos fabricantes (380 V e 220 V); a disponibilidade de cada modelo na distribuidora deve ser confirmada.",
    "sugestao": null,
    "travado": false,
-   "verificadoEm": "2026-11-27"
+   "verificadoEm": "2026-11-30"
   },
   {
    "est": [
@@ -220,7 +220,7 @@
    "resumo": "Site reconfirma apenas Solplanet ASW 50K; Solis, Huawei, Auxsol e Leapton mantidos de verificações anteriores. Potências dos módulos e demais tamanhos estimados. Sem novidades publicadas. Inversores trifásicos com as potências dos datasheets dos fabricantes; Solplanet trifásico (8–60 kW e 20–25 kW em 220 V) confirmado nas fichas técnicas publicadas pela Sou Energy. Disponibilidade de cada modelo das demais marcas a confirmar.",
    "sugestao": null,
    "travado": false,
-   "verificadoEm": "2026-11-27"
+   "verificadoEm": "2026-11-30"
   },
   {
    "est": [
@@ -255,7 +255,8 @@
     "Deye (tri): 3,4,5,6,7,8,9,10,12,15,18,20,22,23,25,30,33,35,36,40,45,50,60,70,75,80",
     "Deye (tri 220V): 6,8,10,12,15,18,20,21,23,25,30,33,35,40,45,50,60,70,75",
     "Auxsol (mono): 3,4,5,6,7,7.5,8,10",
-    "Auxsol (tri): 5,6,8,10,12,15,17,20,23,25,50,60,80"
+    "Auxsol (tri): 5,6,8,10,12,15,17,20,23,25,50,60,80",
+    "Auxsol (tri 220V): 10,12,15"
    ],
    "mod": [
     "JA Solar 610",
@@ -266,10 +267,10 @@
     "BYD 610"
    ],
    "nome": "RB Solar",
-   "resumo": "Inversores Auxsol reconfirmados no site próprio (faixas 3–6, 7–8, 7,5, 10–15, 17–25 e 50–80 kW; tamanhos intermediários estimados). Demais marcas por diretório do setor (ENF); potências e tamanhos estimados. Sem novidades publicadas. Inversores trifásicos com as potências dos datasheets dos fabricantes (380 V e 220 V); a disponibilidade de cada modelo na distribuidora deve ser confirmada.",
+   "resumo": "Site próprio reconfirma Auxsol: monofásicos 220 V (3–6, 7–8, 7,5 e 10 kW), trifásicos 380 V (17–25 e 50–80 kW) e, como novidade, a linha ASN (10–15)TL-LV trifásica 220 V (12 kW estimado). Tamanhos intermediários estimados. Demais marcas por diretório do setor (ENF); potências e tamanhos estimados. Inversores trifásicos com as potências dos datasheets dos fabricantes (380 V e 220 V); a disponibilidade de cada modelo na distribuidora deve ser confirmada.",
    "sugestao": null,
    "travado": false,
-   "verificadoEm": "2026-11-27"
+   "verificadoEm": "2026-11-30"
   }
  ]
 }
