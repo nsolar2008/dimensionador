@@ -12,6 +12,7 @@
 </head>
 <body>
 
+<meta name="claude:search" content="Dimensionador de sistemas fotovoltaicos da NexVolt Engenharia Elétrica. Calcula a potência necessária pela cidade, consumo e tipo de ligação, compara kits das distribuidoras e monta o orçamento com proposta comercial em PDF. Faixa azul-noite com a logo, painéis brancos e destaques em azul elétrico. Também chamado de calculadora solar ou gerador de proposta.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -214,6 +215,9 @@ tr.best td{background:var(--sunk)}
 .sub{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
 .sub-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
 .sub-h span{color:var(--muted);font-size:14px}
+.field select + input,.field select + .unit-in{margin-top:8px}
+.unit-in{display:flex;align-items:center;gap:8px}
+.unit-in span{color:var(--muted);font-weight:600;font-size:14px;flex:none}
 .qty{display:flex;gap:8px}
 .qty input{min-width:0}
 .dist-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
@@ -438,8 +442,10 @@ details.company .q-grid{padding:4px 14px 16px}
           <div class="sub">
             <div class="sub-h"><h3>Módulos</h3><span id="qModInfo"></span></div>
             <div class="q-grid">
-              <div class="field"><label class="label" for="qModBrand">Marca</label><select id="qModBrand"></select></div>
-              <div class="field"><label class="label" for="qModW">Potência</label><select id="qModW"></select></div>
+              <div class="field"><label class="label" for="qModBrand">Marca</label><select id="qModBrand"></select>
+                <input id="qModBrandTxt" type="text" autocomplete="off" placeholder="Digite a marca do módulo" aria-label="Marca do módulo" hidden></div>
+              <div class="field"><label class="label" for="qModW">Potência</label><select id="qModW"></select>
+                <div class="unit-in" id="qModWBox" hidden><input id="qModWTxt" type="number" min="1" step="1" inputmode="numeric" placeholder="Ex.: 620" aria-label="Potência do módulo em watts"><span>W</span></div></div>
               <div class="field"><label class="label" for="qModQty">Quantidade</label>
                 <div class="qty"><input id="qModQty" type="number" min="1" step="1" inputmode="numeric"><button class="btn" type="button" id="qModAuto" title="Voltar para a quantidade do dimensionamento">Auto</button></div>
               </div>
@@ -448,8 +454,12 @@ details.company .q-grid{padding:4px 14px 16px}
           <div class="sub">
             <div class="sub-h"><h3>Inversor</h3><span id="qInvInfo"></span></div>
             <div class="q-grid">
-              <div class="field"><label class="label" for="qInvBrand">Marca</label><select id="qInvBrand"></select></div>
-              <div class="field"><label class="label" for="qInvKw">Potência</label><select id="qInvKw"></select></div>
+              <div class="field"><label class="label" for="qInvBrand">Marca</label><select id="qInvBrand"></select>
+                <input id="qInvBrandTxt" type="text" autocomplete="off" placeholder="Digite a marca do inversor" aria-label="Marca do inversor" hidden></div>
+              <div class="field" id="qInvFaseField" hidden><label class="label" for="qInvFaseMan">Fase do inversor</label>
+                <select id="qInvFaseMan"><option value="mono">Monofásico 220 V</option><option value="tri380">Trifásico 380 V</option><option value="tri220">Trifásico 220 V</option></select></div>
+              <div class="field"><label class="label" for="qInvKw">Potência</label><select id="qInvKw"></select>
+                <div class="unit-in" id="qInvKwBox" hidden><input id="qInvKwTxt" type="number" min="0.1" step="0.1" inputmode="decimal" placeholder="Ex.: 15" aria-label="Potência do inversor em kW"><span>kW</span></div></div>
               <div class="field"><label class="label" for="qInvQty">Quantidade</label>
                 <div class="qty"><input id="qInvQty" type="number" min="1" step="1" inputmode="numeric"><button class="btn" type="button" id="qInvAuto" title="Voltar para o inversor sugerido">Auto</button></div>
               </div>
@@ -521,7 +531,7 @@ details.company .q-grid{padding:4px 14px 16px}
       </div>
     </div>
     <details class="howto"><summary>Como preencher</summary>
-      <p>Módulos: um modelo por linha, com a marca e a potência em watts (ex.: LONGi 620). Inversores: a marca, dois-pontos e as potências em kW separadas por vírgula (ex.: Sungrow: 3, 5, 8, 10). Depois da marca, entre parênteses, indique a fase: "(mono)" para monofásico 220 V, "(tri)" para trifásico 380 V e "(tri 220V)" para trifásico 220 V (ex.: Solis (tri): 15, 20, 25). Para microinversores e híbridos, use "(micro)" e "(híbrido)", junto da fase quando for trifásico, como "(híbrido tri)". Linhas sem fase contam como monofásico até 10 kW e trifásico 380 V acima disso. Estruturas: um tipo por linha.</p>
+      <p>Módulos: um modelo por linha, com a marca e a potência em watts (ex.: LONGi 620). Inversores: a marca, dois-pontos e as potências em kW separadas por vírgula (ex.: Sungrow: 3, 5, 8, 10). Depois da marca, entre parênteses, indique a fase: "(mono)" para monofásico 220 V, "(tri)" para trifásico 380 V e "(tri 220V)" para trifásico 220 V (ex.: Solis (tri): 15, 20, 25). Para microinversores e híbridos, use "(micro)" e "(híbrido)", junto da fase quando for trifásico, como "(híbrido tri)". Linhas sem fase contam como monofásico até 10 kW e trifásico 380 V acima disso. Estruturas: um tipo por linha. No orçamento, a opção "Outra…" em marca e potência permite usar um módulo ou inversor que não está no catálogo.</p>
     </details>
     <div class="cat-grid" id="catEditors"></div>
   </section>
@@ -966,7 +976,7 @@ function renderDim(R){
 }
 
 /* ===== Orçamento: escolhas separadas por distribuidora ===== */
-let Q = Object.assign({d:DISTS[0],modBrand:"",modW:0,modQty:0,modAuto:true,invBrand:"",invKw:0,invQty:1,invAuto:true,est:"",kit:"",serv:"",cliente:"",empresa:"NexVolt Engenharia Elétrica",validade:"7",consultor:"",fone:"",email:"",tarifa:"0.95",reajuste:"6",garantia:"1",consumo:"",eng:"Gabriel Nobre de Carvalho de Oliveira",crea:"CREA-BA 3000142706BA",cnpj:"50.116.696/0001-94"}, store.get("fv_quote",{}));
+let Q = Object.assign({d:DISTS[0],modBrand:"",modW:0,modQty:0,modAuto:true,invBrand:"",invKw:0,invQty:1,invAuto:true,modBrandMan:false,modWMan:false,invBrandMan:false,invKwMan:false,invNomeTxt:"",invFaseMan:"mono",est:"",kit:"",serv:"",cliente:"",empresa:"NexVolt Engenharia Elétrica",validade:"7",consultor:"",fone:"",email:"",tarifa:"0.95",reajuste:"6",garantia:"1",consumo:"",eng:"Gabriel Nobre de Carvalho de Oliveira",crea:"CREA-BA 3000142706BA",cnpj:"50.116.696/0001-94"}, store.get("fv_quote",{}));
 const saveQ = () => store.set("fv_quote",Q);
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const kwTxt = k => nf(k, k%1?1:0);
@@ -978,6 +988,7 @@ function fillSelect(el, opts, val){
 }
 function money(v){const n=parseFloat(v);return isFinite(n)&&n>0?n:0}
 
+const OUTRA="__outra";   // opção "Outra…" nas listas do orçamento
 function renderQuote(){
   const p = params();
   if(!CAT[Q.d]) Q.d = DISTS[0];
@@ -988,34 +999,62 @@ function renderQuote(){
   // Módulos
   const mods = parseMods(CAT[Q.d].mod);
   const brands = [...new Set(mods.map(m=>m.marca))];
-  Q.modBrand = fillSelect($("qModBrand"), brands.map(b=>({v:b,t:b})), Q.modBrand);
-  const powers = [...new Set(mods.filter(m=>m.marca===Q.modBrand).map(m=>m.w))].sort((a,b)=>a-b);
-  Q.modW = parseFloat(fillSelect($("qModW"), powers.map(w=>({v:w,t:nf(w,0)+" W"})), Q.modW))||0;
+  if(!brands.length) Q.modBrandMan=true;
+  const brandOpts = brands.map(b=>({v:b,t:b})).concat([{v:OUTRA,t:"Outra marca…"}]);
+  if(Q.modBrandMan) fillSelect($("qModBrand"), brandOpts, OUTRA);
+  else Q.modBrand = fillSelect($("qModBrand"), brandOpts, Q.modBrand);
+  $("qModBrandTxt").hidden = !Q.modBrandMan;
+  if(Q.modBrandMan && document.activeElement!==$("qModBrandTxt")) $("qModBrandTxt").value = Q.modBrand||"";
+  const powers = Q.modBrandMan ? [] : [...new Set(mods.filter(m=>m.marca===Q.modBrand).map(m=>m.w))].sort((a,b)=>a-b);
+  if(!powers.length) Q.modWMan=true;
+  const wOpts = powers.map(w=>({v:w,t:nf(w,0)+" W"})).concat([{v:OUTRA,t:"Outra potência…"}]);
+  if(Q.modWMan) fillSelect($("qModW"), wOpts, OUTRA);
+  else Q.modW = parseFloat(fillSelect($("qModW"), wOpts, Q.modW))||0;
+  $("qModWBox").hidden = !Q.modWMan;
+  if(Q.modWMan && document.activeElement!==$("qModWTxt")) $("qModWTxt").value = Q.modW||"";
   if(Q.modAuto || !(Q.modQty>0)) Q.modQty = Q.modW ? Math.max(1,Math.ceil(p.kwpNeed*1000/Q.modW - 1e-9)) : 0;
   $("qModQty").value = Q.modQty || "";
   $("qModAuto").setAttribute("aria-pressed", Q.modAuto);
   const kwp = Q.modQty*Q.modW/1000;
-  $("qModInfo").textContent = Q.modW ? `${nf(kwp,2)} kWp, ${nf(kwp*p.fator,0)} kWh/mês` : "Sem módulos no catálogo";
+  $("qModInfo").textContent = Q.modW ? `${nf(kwp,2)} kWp, ${nf(kwp*p.fator,0)} kWh/mês` : "Digite a potência do módulo";
 
   // Inversor
   const invs = compatInvs(Q.d);
-  if(!invs.some(i=>i.marca===Q.invBrand) && invs.length){
+  if(!Q.invBrandMan && !invs.some(i=>i.marca===Q.invBrand) && invs.length){
     // escolhe o inversor compatível mais adequado ao kit
     Q.invBrand = invs.map(i=>pickInverter(i,kwp||p.kwpNeed,p.over)).sort(rankInv)[0].marca; Q.invAuto=true;
   }
-  Q.invBrand = fillSelect($("qInvBrand"), invs.map(i=>({v:i.marca,t:`${invNome(i)} (${faseTxt(i)})`})), Q.invBrand);
-  const inv = invs.find(i=>i.marca===Q.invBrand);
+  const invOpts = invs.map(i=>({v:i.marca,t:`${invNome(i)} (${faseTxt(i)})`})).concat([{v:OUTRA,t:"Outra marca…"}]);
+  let inv=null;
+  if(Q.invBrandMan){
+    fillSelect($("qInvBrand"), invOpts, OUTRA);
+    const f={mono:{fase:"mono",v:220},tri380:{fase:"tri",v:380},tri220:{fase:"tri",v:220}}[Q.invFaseMan||"mono"];
+    inv={marca:OUTRA,nome:(Q.invNomeTxt||"").trim(),tipo:"",fase:f.fase,v:f.v,sizes:[]};
+  } else if(invs.length){
+    Q.invBrand = fillSelect($("qInvBrand"), invOpts, Q.invBrand);
+    inv = invs.find(i=>i.marca===Q.invBrand);
+  } else fillSelect($("qInvBrand"), [{v:"",t:"Nenhum compatível no catálogo"}].concat(invOpts), "");
+  $("qInvBrandTxt").hidden = !Q.invBrandMan; $("qInvFaseField").hidden = !Q.invBrandMan;
+  if(Q.invBrandMan){
+    if(document.activeElement!==$("qInvBrandTxt")) $("qInvBrandTxt").value = Q.invNomeTxt||"";
+    $("qInvFaseMan").value = Q.invFaseMan||"mono";
+  }
   Q.invFase = inv ? faseTxt(inv) : "";
-  Q.invNome = inv ? invNome(inv) : "";
+  Q.invNome = inv ? (Q.invBrandMan ? inv.nome : invNome(inv)) : "";
   if(inv){
-    const sug = pickInverter(inv, kwp||p.kwpNeed, p.over);
-    if(Q.invAuto){ Q.invKw = sug.kw; Q.invQty = sug.n; }
-    Q.invKw = parseFloat(fillSelect($("qInvKw"), inv.sizes.map(s=>({v:s,t:kwTxt(s)+" kW"+(s===sug.kw?"  (sugerido)":"")})), Q.invKw))||0;
+    if(Q.invBrandMan) Q.invKwMan=true;
+    const sug = inv.sizes.length ? pickInverter(inv, kwp||p.kwpNeed, p.over) : null;
+    if(Q.invAuto && sug && !Q.invKwMan){ Q.invKw = sug.kw; Q.invQty = sug.n; }
+    const kwOpts = inv.sizes.map(s=>({v:s,t:kwTxt(s)+" kW"+(sug&&s===sug.kw?"  (sugerido)":"")})).concat([{v:OUTRA,t:"Outra potência…"}]);
+    if(Q.invKwMan) fillSelect($("qInvKw"), kwOpts, OUTRA);
+    else Q.invKw = parseFloat(fillSelect($("qInvKw"), kwOpts, Q.invKw))||0;
   } else { $("qInvKw").innerHTML=""; Q.invKw=0; Q.invNome=""; Q.invFase=""; }
+  $("qInvKwBox").hidden = !(inv && Q.invKwMan);
+  if(inv && Q.invKwMan && document.activeElement!==$("qInvKwTxt")) $("qInvKwTxt").value = Q.invKw||"";
   if(!(Q.invQty>0)) Q.invQty = 1;
   $("qInvQty").value = Q.invQty;
   const kwac = Q.invKw*Q.invQty, ratio = kwac ? kwp/kwac : 0;
-  $("qInvInfo").innerHTML = kwac ? `${kwTxt(kwac)} kWac, relação ${ratioPill(ratio)}` : (invs.length?"":`Sem inversor para ligação ${ligMin()} nesta distribuidora`);
+  $("qInvInfo").innerHTML = kwac ? `${kwTxt(kwac)} kWac, relação ${ratioPill(ratio)}${inv&&!compat(inv)?` <span class="pill hi">não combina com a ligação ${ligMin()}</span>`:""}` : (inv?"Digite a potência do inversor":`Sem inversor para ligação ${ligMin()} nesta distribuidora`);
 
   // Estrutura
   Q.est = fillSelect($("qEst"), (CAT[Q.d].est||[]).map(e=>({v:e,t:e})), Q.est);
@@ -1031,7 +1070,7 @@ function renderQuote(){
   const cons = money(Q.consumo);
   $("qSummary").innerHTML = it("Cliente",esc((Q.cliente||"").trim()||"—"))
     + it("Módulos",`${Q.modQty} × ${esc(Q.modBrand)} ${nf(Q.modW,0)} W`,`${nf(kwp,2)} kWp, ${esc(Q.d)}`)
-    + it("Inversor",Q.invNome?`${Q.invQty>1?Q.invQty+" × ":""}${esc(Q.invNome)} ${kwTxt(Q.invKw)} kW`:"Nenhum compatível", kwac?`${esc(Q.invFase)}, kWp/kWac ${ratioPill(ratio)}`:"")
+    + it("Inversor",(Q.invNome||Q.invKw)?`${Q.invQty>1?Q.invQty+" × ":""}${esc(Q.invNome)} ${kwTxt(Q.invKw)} kW`:(Q.invBrandMan?"Informe a marca":"Nenhum compatível"), kwac?`${esc(Q.invFase)}, kWp/kWac ${ratioPill(ratio)}`:"")
     + it("Ligação",ligTxt())
     + it("Estrutura",esc(Q.est||"—"))
     + it("Geração",`${nf(gen,0)} kWh/mês`, cons?`${nf(gen/cons*100,0)}% do consumo`:"")
@@ -1062,15 +1101,29 @@ function renderQuote(){
 const brl2 = n => n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 
 $("qDist").addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(!b)return;
-  Q.d=b.dataset.d;Q.modBrand="";Q.modW=0;Q.modAuto=true;Q.invBrand="";Q.invAuto=true;Q.est="";renderQuote()});
-$("qModBrand").onchange=e=>{Q.modBrand=e.target.value;Q.modW=0;Q.modAuto=true;Q.invAuto=true;renderQuote()};
-$("qModW").onchange=e=>{Q.modW=parseFloat(e.target.value);Q.modAuto=true;Q.invAuto=true;renderQuote()};
+  Q.d=b.dataset.d;Q.modBrand="";Q.modW=0;Q.modAuto=true;Q.invBrand="";Q.invAuto=true;Q.est="";
+  Q.modBrandMan=Q.modWMan=Q.invBrandMan=Q.invKwMan=false;renderQuote()});
+$("qModBrand").onchange=e=>{const v=e.target.value;
+  if(v===OUTRA){Q.modBrandMan=true;Q.modBrand="";Q.modWMan=true;} else {Q.modBrandMan=false;Q.modBrand=v;Q.modWMan=false;Q.modW=0;}
+  Q.modAuto=true;Q.invAuto=true;renderQuote(); if(v===OUTRA) $("qModBrandTxt").focus();};
+$("qModBrandTxt").addEventListener("input",e=>{Q.modBrand=e.target.value.trim();renderQuote()});
+$("qModW").onchange=e=>{const v=e.target.value;
+  if(v===OUTRA){Q.modWMan=true;} else {Q.modWMan=false;Q.modW=parseFloat(v);}
+  Q.modAuto=true;Q.invAuto=true;renderQuote(); if(v===OUTRA) $("qModWTxt").focus();};
+$("qModWTxt").addEventListener("input",e=>{Q.modW=parseFloat(String(e.target.value).replace(",","."))||0;Q.modAuto=true;Q.invAuto=true;renderQuote()});
 $("qModQty").addEventListener("change",e=>{Q.modQty=Math.max(1,parseInt(e.target.value)||1);Q.modAuto=false;Q.invAuto=true;renderQuote()});
 $("qModAuto").onclick=()=>{Q.modAuto=true;Q.invAuto=true;renderQuote()};
-$("qInvBrand").onchange=e=>{Q.invBrand=e.target.value;Q.invAuto=true;renderQuote()};
-$("qInvKw").onchange=e=>{Q.invKw=parseFloat(e.target.value);Q.invAuto=false;renderQuote()};
+$("qInvBrand").onchange=e=>{const v=e.target.value; if(!v) return;
+  if(v===OUTRA){Q.invBrandMan=true;Q.invKwMan=true;Q.invAuto=false;} else {Q.invBrandMan=false;Q.invKwMan=false;Q.invBrand=v;Q.invAuto=true;}
+  renderQuote(); if(v===OUTRA) $("qInvBrandTxt").focus();};
+$("qInvBrandTxt").addEventListener("input",e=>{Q.invNomeTxt=e.target.value;renderQuote()});
+$("qInvFaseMan").onchange=e=>{Q.invFaseMan=e.target.value;renderQuote()};
+$("qInvKw").onchange=e=>{const v=e.target.value;
+  if(v===OUTRA){Q.invKwMan=true;} else {Q.invKwMan=false;Q.invKw=parseFloat(v);}
+  Q.invAuto=false;renderQuote(); if(v===OUTRA) $("qInvKwTxt").focus();};
+$("qInvKwTxt").addEventListener("input",e=>{Q.invKw=parseFloat(String(e.target.value).replace(",","."))||0;Q.invAuto=false;renderQuote()});
 $("qInvQty").addEventListener("change",e=>{Q.invQty=Math.max(1,parseInt(e.target.value)||1);Q.invAuto=false;renderQuote()});
-$("qInvAuto").onclick=()=>{Q.invAuto=true;renderQuote()};
+$("qInvAuto").onclick=()=>{Q.invAuto=true;Q.invKwMan=false;Q.invBrandMan=false;renderQuote()};
 $("qEst").onchange=e=>{Q.est=e.target.value;renderQuote()};
 $("qKit").addEventListener("input",e=>{Q.kit=e.target.value;renderQuote()});
 $("qServ").addEventListener("input",e=>{Q.serv=e.target.value;renderQuote()});
@@ -1549,6 +1602,7 @@ $("dists").addEventListener("click",e=>{
   const b=e.target.closest("button[data-use]"); if(!b) return;
   Q.d=b.dataset.use; Q.modBrand=b.dataset.m; Q.modW=parseFloat(b.dataset.w); Q.modAuto=true;
   Q.invBrand=b.dataset.i||""; Q.invAuto=true;
+  Q.modBrandMan=Q.modWMan=Q.invBrandMan=Q.invKwMan=false;
   renderQuote(); showView("preco");
 });
 $("btnSalvar").onclick=async()=>{
